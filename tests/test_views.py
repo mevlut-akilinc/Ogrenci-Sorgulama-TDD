@@ -9,3 +9,40 @@ def test_s1_page_heading(client):
 
     assert response.status_code == 200
     assert "Öğrenci Sorgulama" in response.content.decode("utf-8")
+
+
+def get_html(client, params=None):
+    response = client.get("/", params or {})
+    assert response.status_code == 200
+    return response.content.decode("utf-8")
+
+
+# --- S1 ---
+
+def test_s1_form_uses_get_on_root(client):
+    html = get_html(client)
+    assert '<form method="get" action="/"' in html
+
+
+def test_s1_student_no_input(client):
+    html = get_html(client)
+    assert 'id="student-no"' in html
+    assert 'name="student_no"' in html
+    assert 'type="text"' in html
+    assert "required" not in html
+
+
+def test_s1_search_button(client):
+    html = get_html(client)
+    assert 'id="search-button"' in html
+
+
+def test_s1_guidance_message(client):
+    html = get_html(client)
+    assert 'id="search-message"' in html
+    assert "Öğrenci numarası giriniz." in html
+
+
+def test_s1_no_result_card(client):
+    html = get_html(client)
+    assert 'id="student-result"' not in html
