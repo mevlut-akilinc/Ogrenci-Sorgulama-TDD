@@ -46,3 +46,14 @@ def test_s1_guidance_message(client):
 def test_s1_no_result_card(client):
     html = get_html(client)
     assert 'id="student-result"' not in html
+
+
+# --- S2 ---
+
+def test_s2_shows_found_student(client):
+    html = get_html(client, {"student_no": "20260001"})
+    assert "Öğrenci bulundu." in html
+    assert 'id="student-result"' in html
+    assert '<span id="result-student-no">20260001</span>' in html
+    assert '<span id="result-full-name">Ada Deniz</span>' in html
+

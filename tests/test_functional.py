@@ -61,3 +61,20 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.assertTrue(self.browser.find_element(By.ID, "search-button").is_displayed())
         self.assertEqual(self.message_text(), "Öğrenci numarası giriniz.")
         self.assertEqual(self.result_cards(), [])
+
+
+    # --- S2 ---
+
+    def test_s2_search_from_initial_page(self):
+        self.browser.get(self.base_url + "/")
+        self.assertEqual(self.result_cards(), [])
+
+        self.browser.find_element(By.ID, "student-no").send_keys("20260001")
+        self.browser.find_element(By.ID, "search-button").click()
+
+        card = self.wait.until(
+            EC.visibility_of_element_located((By.ID, "student-result"))
+        )
+        self.assertEqual(card.find_element(By.ID, "result-student-no").text, "20260001")
+        self.assertEqual(card.find_element(By.ID, "result-full-name").text, "Ada Deniz")
+        self.assertEqual(self.message_text(), "Öğrenci bulundu.")
