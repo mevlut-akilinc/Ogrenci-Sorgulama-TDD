@@ -1,7 +1,16 @@
 from django.shortcuts import render
 
+from student_data import STUDENTS
+from student_search import find_student
+
 
 def search(request):
     """Öğrenci sorgulama sayfasını gösterir."""
-    context = {"message": "Öğrenci numarası giriniz."}
+    student_no = request.GET.get("student_no", "")
+    student = find_student(STUDENTS, student_no)
+    if student:
+        message = "Öğrenci bulundu."
+    else:
+        message = "Öğrenci numarası giriniz."
+    context = {"message": message, "student": student}
     return render(request, "students/search.html", context)
