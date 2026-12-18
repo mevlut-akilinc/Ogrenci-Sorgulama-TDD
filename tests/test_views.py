@@ -57,3 +57,14 @@ def test_s2_shows_found_student(client):
     assert '<span id="result-student-no">20260001</span>' in html
     assert '<span id="result-full-name">Ada Deniz</span>' in html
 
+
+# --- S3 ---
+
+def test_s3_shows_ege_kaya_not_first_record(client):
+    html = get_html(client, {"student_no": "20260002"})
+    assert '<span id="result-student-no">20260002</span>' in html
+    assert '<span id="result-full-name">Ege Kaya</span>' in html
+    assert "Ada Deniz" not in html
+
+
+

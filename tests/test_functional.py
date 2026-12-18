@@ -78,3 +78,6 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.assertEqual(card.find_element(By.ID, "result-student-no").text, "20260001")
         self.assertEqual(card.find_element(By.ID, "result-full-name").text, "Ada Deniz")
         self.assertEqual(self.message_text(), "Öğrenci bulundu.")
+
+
+  

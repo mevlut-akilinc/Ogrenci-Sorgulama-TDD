@@ -14,3 +14,4 @@ def search(request):
         message = "Öğrenci numarası giriniz."
     context = {"message": message, "student": student}
     return render(request, "students/search.html", context)
+
