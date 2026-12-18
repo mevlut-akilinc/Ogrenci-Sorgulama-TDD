@@ -73,3 +73,13 @@ def test_s4_unknown_number_shows_not_found(client):
     html = get_html(client, {"student_no": "99999999"})
     assert "Öğrenci bulunamadı." in html
     assert 'id="student-result"' not in html
+
+
+# --- S6 ---
+
+def test_s6_empty_query_shows_prompt_without_card(client):
+    html = get_html(client, {"student_no": ""})
+
+    assert "Öğrenci numarası giriniz." in html
+    assert "Öğrenci bulunamadı." not in html
+    assert 'id="student-result"' not in html
