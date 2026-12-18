@@ -9,10 +9,11 @@ import unittest
 
 import pytest
 from selenium import webdriver
+from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 
 
 @pytest.mark.browser
@@ -41,10 +42,25 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         if hasattr(self, "browser"):
             self.browser.quit()
 
+    # --- yardımcılar ---
 
+    def search_for(self, student_no):
+        box = self.browser.find_element(By.ID, "student-no")
+        box.clear()
+        box.send_keys(student_no)
+        self.browser.find_element(By.ID, "search-button").click()
 
     def message_text(self):
         return self.browser.find_element(By.ID, "search-message").text
+
+    def wait_for_message(self, text):
+        def _check(b):
+            try:
+                return self.message_text() == text
+            except StaleElementReferenceException:
+                return False
+
+        self.wait.until(_check)
 
     def result_cards(self):
         return self.browser.find_elements(By.ID, "student-result")
@@ -62,7 +78,6 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.assertEqual(self.message_text(), "Öğrenci numarası giriniz.")
         self.assertEqual(self.result_cards(), [])
 
-
     # --- S2 ---
 
     def test_s2_search_from_initial_page(self):
@@ -79,8 +94,6 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.assertEqual(card.find_element(By.ID, "result-full-name").text, "Ada Deniz")
         self.assertEqual(self.message_text(), "Öğrenci bulundu.")
 
-
-
     # --- S4 ---
 
     def test_s4_unknown_number(self):
@@ -94,4 +107,32 @@ class StudentSearchFunctionalTests(unittest.TestCase):
                 (By.ID, "search-message"), "Öğrenci bulunamadı."
             )
         )
+        self.assertEqual(self.result_cards(), [])
+
+    # --- S7 ---
+
+    def test_s7_consecutive_searches_update_result(self):
+        self.browser.get(self.base_url + "/")
+
+        self.search_for("20260001")
+        self.wait_for_message("Öğrenci bulundu.")
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-full-name").text, "Ada Deniz"
+        )
+
+        self.search_for("20260002")
+
+        def _name_is_ege(b):
+            try:
+                return b.find_element(By.ID, "result-full-name").text == "Ege Kaya"
+            except StaleElementReferenceException:
+                return False
+
+        self.wait.until(_name_is_ege)
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-student-no").text, "20260002"
+        )
+
+        self.search_for("99999999")
+        self.wait_for_message("Öğrenci bulunamadı.")
         self.assertEqual(self.result_cards(), [])
