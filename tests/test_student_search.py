@@ -49,3 +49,13 @@ def test_s8_repeated_query_gives_same_result():
     assert find_student(STUDENTS, "20260003") == find_student(STUDENTS, "20260003")
     assert find_student(STUDENTS, "99999999") is None
     assert find_student(STUDENTS, "99999999") is None
+
+
+# --- E1 ---
+
+def test_e1_surrounding_spaces_are_ignored():
+    assert find_student(STUDENTS, "  20260001 ")["full_name"] == "Ada Deniz"
+
+
+def test_e1_only_spaces_is_empty_query():
+    assert find_student(STUDENTS, "   ") is None

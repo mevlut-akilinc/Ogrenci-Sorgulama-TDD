@@ -136,3 +136,14 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.search_for("99999999")
         self.wait_for_message("Öğrenci bulunamadı.")
         self.assertEqual(self.result_cards(), [])
+
+    # -- E1 ---
+
+    def test_e1_number_with_spaces_finds_student(self):
+        self.browser.get(self.base_url)
+
+        self.search_for("  20260001  ")
+
+        self.wait_for_message("Öğrenci bulundu.")
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-full-name").text, "Ada Deniz")
