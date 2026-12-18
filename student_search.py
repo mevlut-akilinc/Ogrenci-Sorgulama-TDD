@@ -15,7 +15,10 @@ def find_student(students, student_no):
     Bu taslakta uygulama kodu bilinçli olarak tamamlanmamıştır.
     Önce beklenen davranışı tanımlayan bir test yazınız.
     """
+    cleaned = student_no.strip()
+    if not cleaned:
+        return None
     for student in students:
-        if student["student_no"] == student_no:
+        if student["student_no"] == cleaned:
             return student.copy()
     return None
