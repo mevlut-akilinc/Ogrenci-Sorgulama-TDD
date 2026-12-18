@@ -80,4 +80,18 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.assertEqual(self.message_text(), "Öğrenci bulundu.")
 
 
-  
+
+    # --- S4 ---
+
+    def test_s4_unknown_number(self):
+        self.browser.get(self.base_url + "/")
+
+        self.browser.find_element(By.ID, "student-no").send_keys("99999999")
+        self.browser.find_element(By.ID, "search-button").click()
+
+        self.wait.until(
+            EC.text_to_be_present_in_element(
+                (By.ID, "search-message"), "Öğrenci bulunamadı."
+            )
+        )
+        self.assertEqual(self.result_cards(), [])

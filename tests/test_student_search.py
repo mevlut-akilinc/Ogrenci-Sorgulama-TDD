@@ -15,3 +15,7 @@ def test_s3_finds_ege_kaya_not_first_record():
     assert result == {"student_no": "20260002", "full_name": "Ege Kaya"}
 
 
+# --- S4 ---
+
+def test_s4_unknown_number_returns_none():
+    assert find_student(STUDENTS, "99999999") is None

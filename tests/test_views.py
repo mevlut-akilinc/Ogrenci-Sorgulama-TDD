@@ -67,4 +67,9 @@ def test_s3_shows_ege_kaya_not_first_record(client):
     assert "Ada Deniz" not in html
 
 
+# --- S4 ---
 
+def test_s4_unknown_number_shows_not_found(client):
+    html = get_html(client, {"student_no": "99999999"})
+    assert "Öğrenci bulunamadı." in html
+    assert 'id="student-result"' not in html
