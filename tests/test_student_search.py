@@ -19,3 +19,8 @@ def test_s3_finds_ege_kaya_not_first_record():
 
 def test_s4_unknown_number_returns_none():
     assert find_student(STUDENTS, "99999999") is None
+
+# --- S5 ---
+
+def test_s5_partial_number_does_not_match():
+    assert find_student(STUDENTS, "2026") is None
