@@ -1,5 +1,6 @@
 from student_data import STUDENTS
 from student_search import find_student
+import copy
 
 
 # --- S2 ---
@@ -28,3 +29,23 @@ def test_s5_partial_number_does_not_match():
 # --- S6 ---
 def test_s6_empty_query_returns_none():
     assert find_student(STUDENTS, "") is None
+
+# --- S8 ---
+
+def test_s8_source_data_is_not_modified():
+    before = copy.deepcopy(STUDENTS)
+    find_student(STUDENTS, "20260003")
+    find_student(STUDENTS, "99999999")
+    assert STUDENTS == before
+
+
+def test_s8_returned_record_does_not_alias_source():
+    result = find_student(STUDENTS, "20260001")
+    result["full_name"] = "Değişti"
+    assert STUDENTS[0]["full_name"] == "Ada Deniz"
+
+
+def test_s8_repeated_query_gives_same_result():
+    assert find_student(STUDENTS, "20260003") == find_student(STUDENTS, "20260003")
+    assert find_student(STUDENTS, "99999999") is None
+    assert find_student(STUDENTS, "99999999") is None
