@@ -10,8 +10,9 @@ def search(request):
     student = find_student(STUDENTS, student_no)
     if student:
         message = "Öğrenci bulundu."
+    elif student_no:
+        message = "Öğrenci bulunamadı."
     else:
         message = "Öğrenci numarası giriniz."
     context = {"message": message, "student": student}
     return render(request, "students/search.html", context)
-
