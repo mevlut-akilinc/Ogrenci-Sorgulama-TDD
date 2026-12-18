@@ -12,8 +12,6 @@ def find_student(students, student_no):
     Öğrenci numaralarının başındaki sıfırlar korunur.
     Kaynak liste, kayıtlar ve kayıt sırası değiştirilmez.
 
-    Bu taslakta uygulama kodu bilinçli olarak tamamlanmamıştır.
-    Önce beklenen davranışı tanımlayan bir test yazınız.
     """
     cleaned = student_no.strip()
     if not cleaned:

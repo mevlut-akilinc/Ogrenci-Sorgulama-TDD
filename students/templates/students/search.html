@@ -15,14 +15,12 @@
 
     <p id="search-message">{{ message }}</p>
 
-    #Django şablon etiketidir.Tarayıcıya gitmez. Django sayfayı işlerken bu satırı işler
+    {#Django şablon etiketidir.Tarayıcıya gitmez. Django sayfayı işlerken bu satırı işler#}
     {% if student %}
     <div id="student-result">
       <p>Numara: <span id="result-student-no">{{ student.student_no }}</span></p>
       <p>Ad soyad: <span id="result-full-name">{{ student.full_name }}</span></p>
     </div>
     {% endif %}
-  </body>
-</html>
   </body>
 </html>
