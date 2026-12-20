@@ -117,6 +117,8 @@ numaralar için doğrulama zorunlu değildir. Arayüz bu işlevi `STUDENTS` ile 
 | Sonuç kartı | `id="student-result"` |
 | Karttaki numara / ad | `id="result-student-no"` / `id="result-full-name"` |
 
+Sunucu çalışırken [örnek sorguyu](http://127.0.0.1:8000/?student_no=02026004) açtığınızda kartta `02026004` ve **Oğuz Eren** görünür.
+
 İlk açılış ve boş sorgu: `Öğrenci numarası giriniz.`; eşleşme:
 `Öğrenci bulundu.`; eşleşmeme: `Öğrenci bulunamadı.` Mesajlar aynen kullanılmalıdır.
 Bu durumların HTTP kodu `200` olmalıdır. İlk/boş/bilinmeyen sorguda sonuç kartı
