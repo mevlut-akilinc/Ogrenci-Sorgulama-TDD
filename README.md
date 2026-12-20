@@ -1,7 +1,5 @@
 # Ödev 3 — Hazır Projeden TDD ile Öğrenci Sorgulamaya
 
-**Güncel sürümde** öğrenci numarasıyla arama çalışır. Aşağıdaki başlangıç açıklamaları ve ilk başarısız test beklentisi ödevin ilk hâline aittir.
-
 Bu hazır Django projesi `/` adresinde **Başlangıç sayfası** başlığını gösterir;
 arama işlevi eksiktir. Proje, önce testler yazılarak S1–S8 senaryoları ve grubun
 seçtiği bir ek senaryo üzerinden geliştirilir.
@@ -26,8 +24,6 @@ git add .
 git commit -m "Initial project"
 python -m pytest -m "not browser" -v
 ```
-
-Mevcut repoyu klonladıysanız `git init` adımını atlayın.
 
 `check` hata vermemeli; ilk pytest çalıştırması **1 başarısız test** göstermelidir.
 Nedeni, hazır testin `Öğrenci Sorgulama` beklemesine karşılık sayfanın henüz
@@ -89,8 +85,6 @@ gereksinimlerinin parçasıdır.
 | S8 | Kaynak liste, kayıtlar ve sıra değişmez; tekrar sorgu aynı sonucu verir | Birim |
 | E1 | Grubun seçtiği bir küçük ek davranış | Seçime uygun düzeyler |
 
-E1 kapsamında `" 20260001 "` girdisi Ada Deniz ile eşleşir. Yalnızca boşluk girildiğinde sayfa öğrenci numarası ister.
-
 Her senaryoda önce test yazılır ve çalıştırılır; ardından gerekli uygulama kodu
 geliştirilir. Önceki senaryoların testleri de yeniden çalıştırılır. Test ilk
 çalışmada geçerse kod değiştirilmeden sonuç kaydedilir ve bu durum kısaca açıklanır.
@@ -117,24 +111,14 @@ numaralar için doğrulama zorunlu değildir. Arayüz bu işlevi `STUDENTS` ile 
 | Sonuç kartı | `id="student-result"` |
 | Karttaki numara / ad | `id="result-student-no"` / `id="result-full-name"` |
 
-Sunucu çalışırken [örnek sorguyu](http://127.0.0.1:8000/?student_no=02026004) açtığınızda kartta `02026004` ve **Oğuz Eren** görünür.
-
 İlk açılış ve boş sorgu: `Öğrenci numarası giriniz.`; eşleşme:
 `Öğrenci bulundu.`; eşleşmeme: `Öğrenci bulunamadı.` Mesajlar aynen kullanılmalıdır.
 Bu durumların HTTP kodu `200` olmalıdır. İlk/boş/bilinmeyen sorguda sonuç kartı
 DOM'da bulunmamalıdır; CSS ile gizlemek yeterli değildir. Yerleşim ve renkler serbesttir.
 
-`find_student` eşleşen sözlüğün kopyasını döndürür. Sonuçtaki `full_name` alanını değiştirmek kaynak kaydı etkilemez.
-
 ## 6. Testlerin çalıştırılması
 
 Tarayıcısız hızlı kontrol: `python -m pytest -m "not browser" -v`.
-Arama işlevinin birim testleri için `python -m pytest tests/test_student_search.py -v` komutunu çalıştırın.
-
-Django yanıtlarını kontrol etmek için `python -m pytest tests/test_views.py -v` komutunu çalıştırın.
-
-S8 veri bütünlüğü kontrollerini seçmek için `python -m pytest tests/test_student_search.py -k test_s8 -v` komutunu çalıştırın.
-
 Selenium için Chrome/Chromium gerekir; ilk sürücü indirmesinde internet gerekebilir.
 Sanal ortam iki terminalde de etkinleştirilir.
 
@@ -155,17 +139,13 @@ pytest sunucuyu açmaz; Django kod değişikliklerini otomatik yükler. Çatı v
 olarak penceresiz tarayıcı kullanır; `HEADLESS=0` ile tarayıcı penceresi gösterilebilir.
 Selenium test metotları yalnız `self` alır; pytest fixture parametresi eklenmez.
 
-Sunucu 8001 portunda çalışıyorsa ikinci terminalde testlerden önce PowerShell ile `$env:BASE_URL = "http://127.0.0.1:8001"` komutunu çalıştırın.
-
-Selenium tarayıcıyı veya sürücüyü bulamazsa ilgili ortam değişkenine çalıştırılabilir dosyanın tam yolunu verin. Chrome için `CHROME_BINARY`, ChromeDriver için `CHROMEDRIVER` kullanın.
-
 ## 7. GitHub ve rapor
 
 Her geliştirme commit'i ilgili senaryoya odaklanır. Başarısız testler RED kaydıyla,
 bu testleri geçiren kod GREEN kaydıyla ayrı ayrı GitHub'a gönderilir. Bir
 senaryo birden fazla küçük adımda geliştirilebilir. Üyelerin katkıları kendi
 hesapları üzerinden görünmeli; değişiklikler grup içinde gözden geçirilmelidir.
-Yeni dosya eklenirse ilgili commit'ten önce bir kez `git add .` çalıştırılır.
+Yeni dosya eklenirse ilgili commit'ten önce bir kez `git add .` çalıştırılır..
 
 `RAPOR_TABLOLARI.md` içindeki üç tablo; senaryo sonuçları, iki gerçek RED–GREEN
 döngüsünün GitHub commit bağlantıları ve bütün üyelerin katkılarıyla doldurulur.
