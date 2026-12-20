@@ -157,6 +157,8 @@ Selenium test metotları yalnız `self` alır; pytest fixture parametresi eklenm
 
 Sunucu 8001 portunda çalışıyorsa ikinci terminalde testlerden önce PowerShell ile `$env:BASE_URL = "http://127.0.0.1:8001"` komutunu çalıştırın.
 
+Selenium tarayıcıyı veya sürücüyü bulamazsa ilgili ortam değişkenine çalıştırılabilir dosyanın tam yolunu verin. Chrome için `CHROME_BINARY`, ChromeDriver için `CHROMEDRIVER` kullanın.
+
 ## 7. GitHub ve rapor
 
 Her geliştirme commit'i ilgili senaryoya odaklanır. Başarısız testler RED kaydıyla,
