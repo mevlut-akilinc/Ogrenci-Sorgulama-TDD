@@ -52,6 +52,8 @@ Veritabanı, model, migration, giriş sistemi ve kalıcı kayıt gerekmez.
 
 ## 3. İlk RED–GREEN döngüsü
 
+Her aşamada test çıktısını inceleyerek bir sonraki adıma geçin.
+
 Başlangıç dosyalarındaki sonraki değişiklikler `git commit -am "açıklama"` ile
 kaydedilir; ayrıca `git add` gerekmez.
 
