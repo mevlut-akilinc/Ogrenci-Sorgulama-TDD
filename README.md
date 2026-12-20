@@ -155,6 +155,8 @@ pytest sunucuyu açmaz; Django kod değişikliklerini otomatik yükler. Çatı v
 olarak penceresiz tarayıcı kullanır; `HEADLESS=0` ile tarayıcı penceresi gösterilebilir.
 Selenium test metotları yalnız `self` alır; pytest fixture parametresi eklenmez.
 
+Sunucu 8001 portunda çalışıyorsa ikinci terminalde testlerden önce PowerShell ile `$env:BASE_URL = "http://127.0.0.1:8001"` komutunu çalıştırın.
+
 ## 7. GitHub ve rapor
 
 Her geliştirme commit'i ilgili senaryoya odaklanır. Başarısız testler RED kaydıyla,
