@@ -89,6 +89,8 @@ gereksinimlerinin parçasıdır.
 | S8 | Kaynak liste, kayıtlar ve sıra değişmez; tekrar sorgu aynı sonucu verir | Birim |
 | E1 | Grubun seçtiği bir küçük ek davranış | Seçime uygun düzeyler |
 
+E1 kapsamında `" 20260001 "` girdisi Ada Deniz ile eşleşir. Yalnızca boşluk girildiğinde sayfa öğrenci numarası ister.
+
 Her senaryoda önce test yazılır ve çalıştırılır; ardından gerekli uygulama kodu
 geliştirilir. Önceki senaryoların testleri de yeniden çalıştırılır. Test ilk
 çalışmada geçerse kod değiştirilmeden sonuç kaydedilir ve bu durum kısaca açıklanır.
