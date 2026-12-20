@@ -39,6 +39,8 @@ raporda belirtilir; depo teslim sırasında public olmalıdır.
 
 ## 2. Başlangıç dosyaları
 
+Dosya tablosunu geliştirme sırasında bir başvuru listesi olarak kullanabilirsiniz.
+
 | Dosya | Başlangıç durumu ve yapılacak çalışma |
 |---|---|
 | `manage.py`, `obs_project/` | Hazır Django ayarları ve `/` URL bağlantısı |
