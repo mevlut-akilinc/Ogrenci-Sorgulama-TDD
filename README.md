@@ -133,6 +133,8 @@ Arama işlevinin birim testleri için `python -m pytest tests/test_student_searc
 
 Django yanıtlarını kontrol etmek için `python -m pytest tests/test_views.py -v` komutunu çalıştırın.
 
+S8 veri bütünlüğü kontrollerini seçmek için `python -m pytest tests/test_student_search.py -k test_s8 -v` komutunu çalıştırın.
+
 Selenium için Chrome/Chromium gerekir; ilk sürücü indirmesinde internet gerekebilir.
 Sanal ortam iki terminalde de etkinleştirilir.
 
