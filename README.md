@@ -134,6 +134,7 @@ python manage.py runserver 127.0.0.1:8000
 python -m pytest -v
 ```
 
+Yalnızca tarayıcı testlerini çalıştırmak için `python -m pytest -m browser -v` komutunu kullanın.
 pytest sunucuyu açmaz; Django kod değişikliklerini otomatik yükler. Çatı varsayılan
 olarak penceresiz tarayıcı kullanır; `HEADLESS=0` ile tarayıcı penceresi gösterilebilir.
 Selenium test metotları yalnız `self` alır; pytest fixture parametresi eklenmez.
