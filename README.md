@@ -118,6 +118,8 @@ DOM'da bulunmamalıdır; CSS ile gizlemek yeterli değildir. Yerleşim ve renkle
 
 ## 6. Testlerin çalıştırılması
 
+Test sonuçlarını değerlendirirken ilgili senaryonun beklentilerini de kontrol edin.
+
 Tarayıcısız hızlı kontrol: `python -m pytest -m "not browser" -v`.
 Selenium için Chrome/Chromium gerekir; ilk sürücü indirmesinde internet gerekebilir.
 Sanal ortam iki terminalde de etkinleştirilir.
