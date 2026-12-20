@@ -145,7 +145,7 @@ Her geliştirme commit'i ilgili senaryoya odaklanır. Başarısız testler RED k
 bu testleri geçiren kod GREEN kaydıyla ayrı ayrı GitHub'a gönderilir. Bir
 senaryo birden fazla küçük adımda geliştirilebilir. Üyelerin katkıları kendi
 hesapları üzerinden görünmeli; değişiklikler grup içinde gözden geçirilmelidir.
-Yeni dosya eklenirse ilgili commit'ten önce bir kez `git add .` çalıştırılır..
+Yeni dosya eklenirse ilgili commit'ten önce bir kez `git add .` çalıştırılır.
 
 `RAPOR_TABLOLARI.md` içindeki üç tablo; senaryo sonuçları, iki gerçek RED–GREEN
 döngüsünün GitHub commit bağlantıları ve bütün üyelerin katkılarıyla doldurulur.
