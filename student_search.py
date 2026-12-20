@@ -17,6 +17,7 @@ def find_student(students, student_no):
     if not cleaned:
         return None
     for student in students:
+        # 02026004 gibi numaraların başındaki sıfır önemli.
         if student["student_no"] == cleaned:
             # Sonuçta yapılan değişiklikler sonraki sorgulara yansımasın.
             return student.copy()
