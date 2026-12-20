@@ -18,5 +18,6 @@ def find_student(students, student_no):
         return None
     for student in students:
         if student["student_no"] == cleaned:
+            # Sonuçta yapılan değişiklikler sonraki sorgulara yansımasın.
             return student.copy()
     return None

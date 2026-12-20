@@ -122,6 +122,7 @@ class StudentSearchFunctionalTests(unittest.TestCase):
 
         self.search_for("20260002")
 
+        # İki aramada da aynı mesaj çıkıyor, bu yüzden adın değişmesini bekliyoruz.
         def _name_is_ege(b):
             try:
                 return b.find_element(By.ID, "result-full-name").text == "Ege Kaya"
