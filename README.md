@@ -27,6 +27,8 @@ git commit -m "Initial project"
 python -m pytest -m "not browser" -v
 ```
 
+Mevcut repoyu klonladıysanız `git init` adımını atlayın.
+
 `check` hata vermemeli; ilk pytest çalıştırması **1 başarısız test** göstermelidir.
 Nedeni, hazır testin `Öğrenci Sorgulama` beklemesine karşılık sayfanın henüz
 `Başlangıç sayfası` yazmasıdır. Bu beklenen bir assertion hatasıdır; kurulum
