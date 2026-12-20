@@ -153,3 +153,4 @@ Tablolar bir uygulama görüntüsü, bir RED–GREEN karşılaştırması ve son
 çıktısıyla desteklenir. Teslim edilen kod ve testler GitHub'daki projeyle uyumlu
 olmalıdır. Sanal ortam, önbellek ve sürücü ikili dosyaları ZIP'e eklenmez;
 ayrıntılı teslim kuralları ödev yönergesindedir.
+python -m pytest -m "not browser" -v
