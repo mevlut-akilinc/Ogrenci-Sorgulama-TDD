@@ -1,5 +1,7 @@
 # Ödev 3 — Hazır Projeden TDD ile Öğrenci Sorgulamaya
 
+**Güncel sürümde** öğrenci numarasıyla arama çalışır. Aşağıdaki başlangıç açıklamaları ve ilk başarısız test beklentisi ödevin ilk hâline aittir.
+
 Bu hazır Django projesi `/` adresinde **Başlangıç sayfası** başlığını gösterir;
 arama işlevi eksiktir. Proje, önce testler yazılarak S1–S8 senaryoları ve grubun
 seçtiği bir ek senaryo üzerinden geliştirilir.
