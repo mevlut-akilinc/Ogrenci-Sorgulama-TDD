@@ -141,6 +141,8 @@ Selenium test metotları yalnız `self` alır; pytest fixture parametresi eklenm
 
 ## 7. GitHub ve rapor
 
+Teslimden önce rapordaki commit bağlantılarının açıldığını kontrol edin.
+
 Her geliştirme commit'i ilgili senaryoya odaklanır. Başarısız testler RED kaydıyla,
 bu testleri geçiren kod GREEN kaydıyla ayrı ayrı GitHub'a gönderilir. Bir
 senaryo birden fazla küçük adımda geliştirilebilir. Üyelerin katkıları kendi
