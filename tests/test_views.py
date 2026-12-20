@@ -29,6 +29,7 @@ def test_s1_student_no_input(client):
     assert 'id="student-no"' in html
     assert 'name="student_no"' in html
     assert 'type="text"' in html
+    # required olursa tarayıcı boş sorguyu sunucuya göndermez.
     assert "required" not in html
 
 
