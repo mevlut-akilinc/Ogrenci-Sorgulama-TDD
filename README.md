@@ -129,6 +129,8 @@ DOM'da bulunmamalıdır; CSS ile gizlemek yeterli değildir. Yerleşim ve renkle
 ## 6. Testlerin çalıştırılması
 
 Tarayıcısız hızlı kontrol: `python -m pytest -m "not browser" -v`.
+Arama işlevinin birim testleri için `python -m pytest tests/test_student_search.py -v` komutunu çalıştırın.
+
 Selenium için Chrome/Chromium gerekir; ilk sürücü indirmesinde internet gerekebilir.
 Sanal ortam iki terminalde de etkinleştirilir.
 
