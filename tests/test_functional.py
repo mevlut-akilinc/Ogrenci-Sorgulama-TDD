@@ -63,6 +63,7 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.wait.until(_check)
 
     def result_cards(self):
+        # Gizli bir kart da DOM'da kaldığı sürece bu listeye girer.
         return self.browser.find_elements(By.ID, "student-result")
 
     # --- S1 ---
