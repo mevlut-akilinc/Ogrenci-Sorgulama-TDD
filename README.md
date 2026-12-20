@@ -6,6 +6,8 @@ seçtiği bir ek senaryo üzerinden geliştirilir.
 
 ## 1. Kurulum ve ilk çalıştırma
 
+Kurulum komutlarını çalıştırmadan önce proje dizininde olduğunuzu kontrol edin.
+
 Önerilen ve doğrulanan Python sürümü **3.12**'dir. Komutları bu README'nin
 bulunduğu proje ana dizininde çalıştırılır:
 
