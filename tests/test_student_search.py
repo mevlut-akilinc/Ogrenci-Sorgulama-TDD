@@ -33,6 +33,7 @@ def test_s6_empty_query_returns_none():
 # --- S8 ---
 
 def test_s8_source_data_is_not_modified():
+    # Listeyi tek başına kopyalarsak içindeki sözlükler ortak kalır.
     before = copy.deepcopy(STUDENTS)
     find_student(STUDENTS, "20260003")
     find_student(STUDENTS, "99999999")
