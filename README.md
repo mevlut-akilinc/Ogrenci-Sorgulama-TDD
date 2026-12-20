@@ -124,6 +124,8 @@ Sunucu çalışırken [örnek sorguyu](http://127.0.0.1:8000/?student_no=0202600
 Bu durumların HTTP kodu `200` olmalıdır. İlk/boş/bilinmeyen sorguda sonuç kartı
 DOM'da bulunmamalıdır; CSS ile gizlemek yeterli değildir. Yerleşim ve renkler serbesttir.
 
+`find_student` eşleşen sözlüğün kopyasını döndürür. Sonuçtaki `full_name` alanını değiştirmek kaynak kaydı etkilemez.
+
 ## 6. Testlerin çalıştırılması
 
 Tarayıcısız hızlı kontrol: `python -m pytest -m "not browser" -v`.
